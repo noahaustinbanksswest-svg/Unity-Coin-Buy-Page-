@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Unity Coin (UTC) — Buy UTC</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: rgba(255,255,255,0.03);
+      --neon: #00d0ff; /* neon blue */
+      --muted: rgba(255,255,255,0.7);
+      --glass: rgba(255,255,255,0.04);
+      font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#001026 0%, #020617 100%);color:white;}
+    .container{max-width:980px;margin:24px auto;padding:20px;}
+    .card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 6px 30px rgba(0,0,0,0.6);}
+    .header{display:flex;gap:16px;align-items:center;}
+    .logo{width:84px;height:84px;border-radius:12px;flex:0 0 84px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,208,255,0.08),rgba(0,128,255,0.04));box-shadow:0 6px 24px rgba(0,208,255,0.06) inset;}
+    .logo img{max-width:74px;max-height:74px;border-radius:8px;display:block;}
+    h1{margin:0;font-size:20px;letter-spacing:0.6px;}
+    p.tag{margin:4px 0 0;color:var(--muted);font-size:13px;}
+    .desc{margin-top:18px;color:var(--muted);font-size:14px;line-height:1.5}
+    .actions{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+    .btn{background:linear-gradient(90deg,var(--neon),#3aa6ff);color:#001221;border:none;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(0,208,255,0.12);}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600;}
+    .note{margin-top:12px;color:var(--muted);font-size:13px;}
+    .iframe-wrap{margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);height:560px;background:var(--glass);display:none;}
+    iframe{width:100%;height:100%;border:0;display:block;}
+    .small{font-size:12px;color:var(--muted);}
+    footer{margin-top:18px;color:rgba(255,255,255,0.5);font-size:12px;text-align:center;}
+    @media (max-width:600px){
+      .iframe-wrap{height:480px;}
+      .logo{width:64px;height:64px;}
+      h1{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="logo">
+          <span style="color:var(--neon);font-weight:800;font-size:20px">UTC</span>
+        </div>
+        <div>
+          <h1>Unity Coin (UTC)</h1>
+          <p class="tag">Organic Economic Growth</p>
+          <p class="small" style="margin-top:6px">Token address: 
+            <code style="background:rgba(255,255,255,0.03);padding:4px 8px;border-radius:6px;">
+              3SZHA9idKaz4NTtRQtNgURvJ1ydDWmRQtTRLEz7yzgzT
+            </code>
+          </p>
+        </div>
+      </div>
+
+      <div class="desc">
+        <strong>Welcome to Unity Coin (UTC)</strong> — join our community-driven token economy.  
+        This page lets you connect your Solana wallet and swap SOL for UTC in one smooth flow.
+      </div>
+
+      <div class="actions">
+        <button id="buyBtn" class="btn">Buy / Swap UTC</button>
+        <button id="showInfo" class="btn ghost">How it works</button>
+        <div style="flex:1"></div>
+      </div>
+
+      <div id="info" class="note" style="display:none">
+        When you click <strong>Buy / Swap UTC</strong>, the trading interface will load below.  
+        Connect your Phantom, Solflare, or other Solana wallet to complete the swap.  
+        Your wallet holds your tokens — you can send or withdraw them anytime.
+      </div>
+
+      <div id="iframeWrap" class="iframe-wrap" aria-hidden="true">
+        <iframe id="dexFrame" title="UTC Swap"></iframe>
+      </div>
+
+      <div class="note" id="fallbackNote" style="display:none">
+        If the embedded swap does not load, we'll open the swap in a new browser tab so you can complete the trade securely.
+      </div>
+
+      <footer>
+        <div class="small">Unity Coin (UTC) — Organic Economic Growth</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const buyBtn = document.getElementById('buyBtn');
+    const iframeWrap = document.getElementById('iframeWrap');
+    const dexFrame = document.getElementById('dexFrame');
+    const info = document.getElementById('info');
+    const fallbackNote = document.getElementById('fallbackNote');
+
+    const jupiterUrl = "https://jup.ag/swap/SOL-3SZHA9idKaz4NTtRQtNgURvJ1ydDWmRQtTRLEz7yzgzT";
+
+    function openInIframe() {
+      iframeWrap.style.display = 'block';
+      info.style.display = 'block';
+      dexFrame.src = jupiterUrl;
+      setTimeout(() => {
+        try {
+          const doc = dexFrame.contentDocument || dexFrame.contentWindow.document;
+        } catch(e) {
+          fallbackNote.style.display = 'block';
+          setTimeout(() => {
+            window.open(jupiterUrl, '_blank');
+          }, 800);
+        }
+      }, 900);
+    }
+
+    buyBtn.addEventListener('click', () => {
+      openInIframe();
+    });
+
+    document.getElementById('showInfo').addEventListener('click', () => {
+      info.style.display = info.style.display === 'none' ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
